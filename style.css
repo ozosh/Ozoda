@@ -1,0 +1,552 @@
+/* ===== Umumiy tanlovlar ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f2f1 0%, #f8f4f7 100%);
+  margin: 0;
+  padding: 25px 20px;
+  color: #2c3e50;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== Turistik joylar konteyneri ===== */
+#attractionsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-bottom: 50px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #b2dfdb;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* ===== Har bir turistik joy kartasi ===== */
+.attraction-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  width: 280px;
+  border-radius: 16px;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.1),
+    0 10px 24px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  backdrop-filter: saturate(180%) blur(12px);
+  border: 1.5px solid transparent;
+  outline-offset: 3px;
+}
+
+.attraction-card:hover,
+.attraction-card:focus {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.18),
+    0 12px 14px rgba(0, 0, 0, 0.1);
+  background-color: #ffffffd5;
+  border-color: #26a69a;
+  outline: none;
+}
+
+/* Accessibility focus-visible */
+.attraction-card:focus-visible {
+  outline: 3px solid #26a69a;
+  outline-offset: 4px;
+}
+
+.attraction-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(38, 166, 154, 0.35);
+  transition: transform 0.35s ease;
+}
+
+.attraction-card:hover .attraction-image {
+  transform: scale(1.07);
+}
+
+.sidebar .close-btn {
+  font-size: 20px;
+  cursor: pointer;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.sidebar h2 {
+  margin-top: 40px;
+}
+
+.sidebar button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.sidebar button:hover {
+  background-color: #218838;
+}
+
+main {
+  padding: 10px;
+}
+
+header .logo {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  flex-grow: 1;
+}
+
+header .profile button,
+header .language-select select,
+header .feedback-btn {
+  background-color: #0059ff;
+  color: white;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  margin-left: 15px;
+}
+
+header .profile button:hover,
+header .language-select select:hover,
+header .feedback-btn:hover {
+  background-color: #0056b3;
+}
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 300px;
+  height: 100%;
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.sidebar.open {
+  right: 0px;
+}
+
+
+#searchSection,
+#bookingSection,
+#attractionsSection {
+  margin-bottom: 30px;
+  padding: 10px;
+  border-radius: 20px;
+  background-color: white;
+}
+#searchSection.from{
+  background-color: #218838;
+}
+
+#searchSection{
+  padding: 30px;
+}
+#bookingSection{
+  height: 150px;
+  padding-bottom: 30px;
+}
+
+
+input[type="text"],
+input[type="date"],
+textarea {
+  padding: 10px;
+  width: 100%;
+  margin: 5px 0;
+  display: block;
+}
+
+button {
+  background-color: #007BFF;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.attractions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.attractions .attraction {
+  width: 250px;
+  margin: 10px;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.attractions .attraction img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.attractions .attraction h3 {
+  padding: 10px;
+  margin: 0;
+}
+
+footer {
+  background-color: #007BFF;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ===== Profil paneli ===== */
+#profileSidebar {
+  position: fixed;
+  top: 0;
+  right: -460px;
+  width: 320px;
+  height: 100%;
+  background: linear-gradient(180deg, #004d40 0%, #00796b 100%);
+  color: #e0f2f1;
+  padding: 35px 25px;
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.35);
+  transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  z-index: 1100;
+  will-change: right;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+#profileSidebar.open {
+  right: 0;
+}
+
+#profileSidebar h2 {
+  margin: 0 0 25px;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+
+/* Profil maydonlari */
+#profileSidebar input[type="text"],
+#profileSidebar input[type="email"],
+#profileSidebar input[type="tel"] {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  background-color: #00695c;
+  color: #b2dfdb;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.3s ease;
+  caret-color: #26a69a;
+}
+
+#profileSidebar input[type="text"]:focus,
+#profileSidebar input[type="email"]:focus,
+#profileSidebar input[type="tel"]:focus {
+  background-color: #00897b;
+  outline: none;
+  color: #e0f2f1;
+  box-shadow: 0 0 16px #26a69a;
+}
+
+#profileSidebar input:disabled {
+  background-color: #004d40;
+  color: #607d8b;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Profil tugmalari */
+#profileSidebar button {
+  background-color: #26a69a;
+  border: none;
+  padding: 14px 24px;
+  color: white;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-right: 14px;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+  box-shadow: 0 6px 16px rgba(38, 166, 154, 0.55);
+  user-select: none;
+}
+
+#profileSidebar button:hover:not(:disabled) {
+  background-color: #1e8e7e;
+  box-shadow: 0 9px 20px rgba(30, 142, 126, 0.8);
+  transform: translateY(-2px);
+}
+
+#profileSidebar button:disabled {
+  background-color: #4db6ac;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Bekor qilish sabablari oynasi ===== */
+#cancelReason {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 480px;
+  max-width: 90vw;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px 35px;
+  border-radius: 18px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.38);
+  z-index: 1200;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  backdrop-filter: saturate(180%) blur(15px);
+  user-select: none;
+}
+
+#cancelReason textarea {
+  width: 100%;
+  height: 110px;
+  border-radius: 16px;
+  border: 1.5px solid #a7c7c5;
+  padding: 16px 18px;
+  resize: none;
+  font-size: 16px;
+  margin-bottom: 24px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  font-family: inherit;
+  color: #2c3e50;
+}
+
+#cancelReason textarea:focus {
+  border-color: #26a69a;
+  outline: none;
+  box-shadow: 0 0 14px #26a69a;
+}
+
+/* Bekor qilish tugmasi */
+#cancelReason button {
+  background-color: #d32f2f;
+  border: none;
+  padding: 14px 28px;
+  color: white;
+  font-weight: 800;
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+  box-shadow: 0 7px 20px rgba(211, 47, 47, 0.7);
+  user-select: none;
+}
+
+#cancelReason button:hover {
+  background-color: #b71c1c;
+  box-shadow: 0 10px 28px rgba(183, 28, 28, 0.85);
+  transform: translateY(-2px);
+}
+
+/* ===== Feedback paneli ===== */
+#feedbackSidebar {
+  position: fixed;
+  top: 0;
+  left: -460px;
+  width: 320px;
+  height: 100%;
+  background: linear-gradient(180deg, #283e4a 0%, #34495e 100%);
+  color: #ecf0f1;
+  padding: 30px 25px;
+  box-shadow: 6px 0 18px rgba(0, 0, 0, 0.35);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  z-index: 1100;
+  will-change: left;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  user-select: none;
+}
+
+#feedbackSidebar.open {
+  left: 0;
+}
+
+#feedbackSidebar h2 {
+  margin: 0 0 22px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+#feedbackSidebar textarea {
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  border: none;
+  padding: 18px 20px;
+  font-size: 16px;
+  color: #2c3e50;
+  resize: vertical;
+  box-shadow: inset 0 0 14px #95a5a6;
+  transition: box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+#feedbackSidebar textarea:focus {
+  outline: none;
+  box-shadow: 0 0 18px #3498db;
+}
+
+/* ===== Umumiy tugma ===== */
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  box-shadow: 0 5px 15px rgba(38, 166, 154, 0.55);
+}
+
+.button-primary {
+  background-color: #26a69a;
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background-color: #1e8e7e;
+  box-shadow: 0 9px 20px rgba(30, 142, 126, 0.8);
+  transform: translateY(-2px);
+}
+
+.button-danger {
+  background-color: #d32f2f;
+  color: #fff;
+}
+
+.button-danger:hover {
+  background-color: #b71c1c;
+  box-shadow: 0 10px 28px rgba(183, 28, 28, 0.85);
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive dizayn ===== */
+@media (max-width: 1024px) {
+  #attractionsContainer {
+    gap: 18px;
+    padding-bottom: 15px;
+  }
+  .attraction-card {
+    width: 220px;
+    padding: 18px;
+  }
+  #profileSidebar,
+  #feedbackSidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+  #attractionsContainer {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .attraction-card {
+    width: 100%;
+    max-width: 320px;
+  }
+  #profileSidebar,
+  #feedbackSidebar {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    padding: 25px 20px;
+  }
+  #profileSidebar.open {
+    right: 0;
+  }
+  #feedbackSidebar.open {
+    left: 0;
+  }
+  #cancelReason {
+    width: 90vw;
+    max-width: none;
+  }
+}
+
+/* ===== Scrollbar customization for sidebars ===== */
+#profileSidebar::-webkit-scrollbar,
+#feedbackSidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+#profileSidebar::-webkit-scrollbar-track,
+#feedbackSidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#profileSidebar::-webkit-scrollbar-thumb,
+#feedbackSidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(38, 166, 154, 0.6);
+  border-radius: 4px;
+}
+
+/* End of CSS */

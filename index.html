@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzrailbron</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo" data-i18n="logo">Uzrailbron</div>
+    <div class="language-select">
+        <select id="language" onchange="changeLanguage()">
+            <option value="uz">O'zbek</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    <button class="profile" onclick="toggleProfile()" data-i18n="profileBtn">Shaxsiy profil</button>
+    <button class="feedback-btn" onclick="toggleFeedback()" data-i18n="feedbackBtn">Taklif va shikoyatlar</button>
+    <button onclick="openHistory()" data-i18n="historyBtn">Biletlar tarixi</button>
+</header>
+
+<!-- Shaxsiy Profil Oynasi -->
+<div id="profileSidebar" class="sidebar">
+    <span class="close-btn" onclick="toggleProfile()">X</span>
+    <h2 data-i18n="profileTitle">Shaxsiy Ma'lumotlar</h2>
+    <div class="profile-info">
+        <label for="profileName" data-i18n="name">Ism:</label>
+        <input type="text" id="profileName" disabled>
+        <label for="profileEmail" data-i18n="email">Email:</label>
+        <input type="email" id="profileEmail" disabled>
+        <label for="profilePhone" data-i18n="phone">Telefon:</label>
+        <input type="text" id="profilePhone" disabled>
+        <label for="profileCard" data-i18n="card">Karta raqami:</label>
+        <input type="text" id="profileCard" disabled>
+        <button id="saveProfileBtn" disabled onclick="saveProfile()" data-i18n="save">Saqlash</button>
+        <button onclick="editProfile()" data-i18n="edit">Tahrirlash</button>
+    </div>
+</div>
+
+<!-- Taklif va Shikoyat Oynasi -->
+<div id="feedbackSidebar" class="sidebar">
+    <span class="close-btn" onclick="toggleFeedback()">X</span>
+    <h2 data-i18n="feedbackTitle">Taklif va Shikoyatlaringiz</h2>
+    <div class="feedback-container">
+        <textarea id="feedbackText" data-i18n-placeholder="feedbackPlaceholder" placeholder="Taklif yoki shikoyatingizni kiriting..."></textarea>
+        <button onclick="sendFeedback()" data-i18n="send">Yuborish</button>
+    </div>
+</div>
+
+<!-- Ro'yxatdan o'tish oynasi -->
+<div id="registerModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close-btn" onclick="toggleRegister()">×</span>
+    <h2 data-i18n="registerTitle">Ro'yxatdan o'tish</h2>
+    <form id="registerForm">
+      <label for="regName" data-i18n="name">Ismingiz:</label>
+      <input type="text" id="regName" required>
+
+      <label for="regEmail" data-i18n="email">Email:</label>
+      <input type="email" id="regEmail" required>
+
+      <label for="regPassword" data-i18n="password">Parol:</label>
+      <input type="password" id="regPassword" required>
+
+      <label for="regPhone" data-i18n="phone">Telefon:</label>
+      <input type="text" id="regPhone" required>
+
+      <button type="submit" data-i18n="registerBtn">Ro'yxatdan o'tish</button>
+    </form>
+  </div>
+</div>
+
+<!-- Ro'yxatdan o'tish tugmasi -->
+<button onclick="toggleRegister()" style="margin: 10px;" data-i18n="registerShow">Ro'yxatdan o'tish</button>
+<style>
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    width: 300px;
+    position: relative;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+.modal-content button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background-color: #0088cc;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+</style>
+
+<!-- Asosiy Kontent -->
+<main>
+    <section id="searchSection">
+        <h2 data-i18n="searchTitle">Biletlarni qidirish</h2>
+        
+        <label for="from" data-i18n="from">Qayerdan:</label>
+        <input type="text" id="from" list="stations" data-i18n-placeholder="fromPlaceholder" placeholder="Shahar yoki stansiya">
+        
+        <label for="to" data-i18n="to">Qayerga:</label>
+        <input type="text" id="to" list="stations" data-i18n-placeholder="toPlaceholder" placeholder="Shahar yoki stansiya">
+        
+        <label for="date" data-i18n="date">Sanasi:</label>
+        <input type="date" id="date">
+        
+        <button onclick="searchTickets()" data-i18n="searchBtn">Qidirish</button>
+        <button onclick="startVoiceSearch()" data-i18n="voiceSearch">Ovozli Qidirish</button>
+        <p id="searchResult">Natija bu yerda chiqadi...</p>
+    
+        <datalist id="stations">
+            <option value="Toshkent Shimoliy">
+            <option value="Toshkent Janubiy">
+            <option value="Andijon">
+            <option value="Xonobod">
+            <option value="Savay">
+            <option value="Buxoro ">
+            <option value="Kogon">
+            <option value="Xo‘jadavlat">
+            <option value="Marg‘ilon">
+            <option value="Qo‘qon">
+            <option value="Chust">
+            <option value="Namangan">
+            <option value="Uchqo‘rg‘on">
+            <option value="Navoiy">
+            <option value="Qarshi">
+            <option value="154-raz’ezd">
+            <option value="Nukus">
+            <option value="Beruniy">
+            <option value="Ellikkala">
+            <option value="Karauzyak">
+            <option value="Miskin">
+            <option value="Naymanko‘l">
+            <option value="Qoraqalpog‘iston">
+            <option value="Samarqand">
+            <option value="Kattaqo‘rg‘on">
+            <option value="Guliston">
+            <option value="Sirdaryo">
+            <option value="Termiz">
+            <option value="Denov">
+            <option value="Boysun">
+            <option value="Boldir">
+            <option value="Quduqli">
+            <option value="Bekobod">
+            <option value="Keles">
+            <option value="O‘zbekiston">
+            <option value="Urganch">
+            <option value="Xiva">
+            <option value="Pitnak">
+            <option value="Khazarasp">
+            <option value="Jizzax">
+            <option value="Alat">
+            <option value="Kungrad">
+            <option value="Pap">
+            <option value="Darband">
+        </datalist>
+    
+        <!-- Natijalarni chiqarish uchun joy -->
+        <div id="result" style="margin-top: 15px; font-weight: bold;"></div>
+    </section>
+    
+    <script>
+        // Namuna biletlar ma'lumotlari
+        const tickets = [
+          { from: "Toshkent Shimoliy", to: "Samarqand", date: "2025-05-29" },
+          { from: "Toshkent Shimoliy", to: "Samarqand", date: "2025-05-30" },
+          { from: "Andijon", to: "Namangan", date: "2025-05-31" },
+          // kerak bo'lsa ko'proq qo'shishingiz mumkin
+        ];
+    
+        function searchTickets() {
+          const from = document.getElementById("from").value.trim();
+          const to = document.getElementById("to").value.trim();
+          const dateInput = document.getElementById("date").value;
+          const resultDiv = document.getElementById("result");
+    
+          resultDiv.innerHTML = ""; // Natijani tozalaymiz
+    
+          if (!from || !to || !dateInput) {
+            alert("Iltimos, barcha maydonlarni to'ldiring.");
+            return;
+          }
+    
+          let searchDate = new Date(dateInput);
+          let foundTickets = [];
+          let foundDate = null;
+    
+          // 7 kungacha qidiramiz, boshlang'ich sana kiritilgan sanadan boshlab
+          for (let i = 0; i < 7; i++) {
+            const dateStr = searchDate.toISOString().split("T")[0]; // YYYY-MM-DD format
+    
+            foundTickets = tickets.filter(t =>
+              t.from.toLowerCase() === from.toLowerCase() &&
+              t.to.toLowerCase() === to.toLowerCase() &&
+              t.date === dateStr
+            );
+    
+            if (foundTickets.length > 0) {
+              foundDate = dateStr;
+              break;
+            }
+            searchDate.setDate(searchDate.getDate() + 1);
+          }
+    
+          if (foundTickets.length > 0) {
+            let html = `<p>Bilet topildi: <b>${foundTickets.length}</b> dona. Eng yaqin sana: <b>${foundDate}</b></p><ul>`;
+            foundTickets.forEach(t => {
+              html += `<li>${t.from} -> ${t.to}, Sana: ${t.date}</li>`;
+            });
+            html += "</ul>";
+            resultDiv.innerHTML = html;
+          } else {
+            resultDiv.innerHTML = "<p>Bilet topilmadi.</p>";
+          }
+        }
+    
+        // Ovozli qidirish funksiyasi (misol uchun bo'sh, kerak bo'lsa qo'shishingiz mumkin)
+        function startVoiceSearch() {
+          alert("Ovozli qidirish hozircha qo'llab-quvvatlanmaydi.");
+        }
+    </script>
+
+    <section id="attractionsSection">
+        <h2 data-i18n="attractionsTitle">O`zbekistondagi diqqatga sazovor joylar</h2>
+        <div id="attractionsContainer" class="attractions"></div>
+    </section>
+
+    <section id="bookingSection">
+        <h2 data-i18n="bookingTitle">Biletni bron qilish</h2>
+        <button onclick="bookTicket()" data-i18n="bookBtn">Bron qilish</button>
+        <button onclick="cancelBooking()" data-i18n="cancelBtn">Bekor qilish</button>
+        <div id="cancelReason" class="cancel-reason">
+            <label for="reasonText" data-i18n="reason">Sabab:</label>
+            <textarea id="reasonText" data-i18n-placeholder="reasonPlaceholder" placeholder="Biletni bekor qilish sababini kiriting..."></textarea>
+            <button onclick="submitCancelReason()" data-i18n="send">Yuborish</button>
+        </div>
+    </section>
+
+    <section id="historySection" style="display:none;">
+      <h2 data-i18n="historyTitle">Biletlar tarixi</h2>
+      <ul id="historyList"></ul>
+  </section>
+  
+<style>
+  #historySection {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-top: 2px solid #ccc;
+}
+
+#historyList li {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+</style>  
+</main>
+
+<footer>
+    <p data-i18n="footer">&copy; 2025 Uzrailbron. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="js.js"></script>
+
+</body>
+</html>
